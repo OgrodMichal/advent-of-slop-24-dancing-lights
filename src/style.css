@@ -1,0 +1,66 @@
+:root {
+  color-scheme: dark;
+  background: #04070c;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+}
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  outline: none;
+}
+.panel {
+  position: fixed;
+  inset: auto 0 0;
+  padding: 0 1.25rem max(1.5rem, env(safe-area-inset-bottom));
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  pointer-events: none;
+  text-align: center;
+  color: #e6efec;
+  font: 400 1.0625rem/1.4 'Avenir Next', Avenir, 'Segoe UI', system-ui, sans-serif;
+  transition: opacity 1.2s;
+}
+.panel.away {
+  opacity: 0;
+}
+.panel p {
+  margin: 0;
+  max-width: 34em;
+  text-wrap: balance;
+  text-shadow: 0 0 12px #000, 0 1px 3px #000;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+button {
+  pointer-events: auto;
+  min-height: 2.75rem;
+  padding: 0 1.15rem;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: inherit;
+  background: rgb(6 14 18 / 0.72);
+  border: 1px solid rgb(200 230 220 / 0.32);
+  border-radius: 6px;
+  cursor: pointer;
+}
+button:hover {
+  background: rgb(24 48 48 / 0.85);
+}
+button:focus-visible {
+  outline: 2px solid #9ff0c4;
+  outline-offset: 2px;
+}
+.panel.away button {
+  pointer-events: none;
+}

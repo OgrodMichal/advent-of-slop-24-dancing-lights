@@ -1,32 +1,45 @@
-# My Advent of AI Slop entry
+# Clap-powered aurora
 
-A template for [Advent of AI Slop](https://advent-of-slop.quesma.com): one small web page a day, 1 to 24 December
-2026, built with any AI tool and published on your own GitHub Pages. One copy of this template per day.
+Northern lights over a sleeping fjord village. Hum and the curtains of light bend with your voice; clap and a
+shooting star crosses the sky. Day 24, "Dancing lights", of [Advent of AI Slop](https://advent-of-slop.quesma.com/day/24/).
 
-1. **Use this template** (the green button above) to make your own copy. Owner: you. Visibility: public. Name: the
-   one shown behind the day's door, such as `advent-of-slop-01-living-fishtank`.
-2. Switch on publishing, as below.
-3. Tell your coding agent what you want to build, and give it the instructions shown next to the day's idea.
+**[Open the page](https://ogrodmichal.github.io/advent-of-slop-24-dancing-lights/)**
 
-## Publishing
+- **Hum:** a wave runs outwards along the curtains. A higher note makes tighter folds, a louder one a brighter sky.
+- **Clap:** a shooting star; a harder clap makes a brighter one.
+- **No microphone:** play the built-in carol, tap the sky (or press Space) for a shooting star, or press and hold to hum.
 
-Every push to `main` publishes the page at `https://<you>.github.io/<repository>/`. GitHub needs it switched on
-once per repository:
+The sound is analysed in the browser. Nothing is recorded or sent.
 
-- **Settings > Pages > Source: GitHub Actions**
-- or, with the GitHub CLI: `gh api -X POST "repos/{owner}/{repo}/pages" -f build_type=workflow`
+## How it works
 
-If a "Publish" run failed before that, open it in the **Actions** tab and press **Re-run all jobs**.
+- **Aurora:** a WebGL 2 shader draws where electrons rain down, seen from above, then marches rays through the
+  atmosphere from 90 to 330 km over a curved Earth. Each gas glows at its own altitude: a pink nitrogen hem, green
+  oxygen, then violet and thin red on top.
+- **Village:** modelled in code and path-traced with Blender's Cycles, once for each direction the light can come from
+  (`bake/`). The page mixes those pictures using the current colour of the sky, so snow and roofs are lit by the
+  aurora. The water mirrors the live sky.
+- **Sound:** pitch comes from the McLeod method, claps from sudden jumps in the high frequencies.
 
-## More
+To render the village again (Python 3.13, `pip install bpy==5.2.6 scipy pillow`):
 
-Step by step, from no GitHub account at all: [how to start](https://advent-of-slop.quesma.com/start/).
+```sh
+mkdir -p out && python bake/scene.py "$PWD/out" 3072 144 front left right back lamps sky water
+python bake/pack.py out public/village
+```
 
-It is Vite and TypeScript with pnpm, and a workflow that publishes every push to `main`. What you build is yours
-to choose. Details for you and your agent: [AGENTS.md](AGENTS.md).
+## Sources
+
+- "Silent Night": melody by Franz Xaver Gruber, 1818, public domain; synthesised in the browser.
+- No other external pictures, sounds, models or data.
+
+## How it was made
+
+Claude Opus 5.6 in Claude Code. About 70,000 output tokens, 165,000 tokens written to the cache and 1.9 million read
+from it.
 
 ```sh
 pnpm install
-pnpm dev      # http://localhost:5173/
+pnpm dev
 pnpm build
 ```
